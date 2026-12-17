@@ -1,0 +1,21 @@
+waktu,tanggal,kota,provinsi,lat_long,pm2_5,pm10,us_aqi,kategori_aqi
+2026-12-09 22:00,2026-12-09,Balikpapan,Kalimantan Timur,"-1.2379,116.8529",10.0,11.0,51,Sedang
+2026-12-09 22:00,2026-12-09,Bandung,Jawa Barat,"-6.9175,107.6191",86.4,87.5,158,Tidak sehat
+2026-12-09 22:00,2026-12-09,Banjarmasin,Kalimantan Selatan,"-3.3194,114.5908",10.8,11.1,53,Sedang
+2026-12-09 22:00,2026-12-09,Denpasar,Bali,"-8.65,115.2167",11.0,13.4,60,Sedang
+2026-12-09 22:00,2026-12-09,Jakarta,DKI Jakarta,"-6.2088,106.8456",85.0,85.0,172,Tidak sehat
+2026-12-09 22:00,2026-12-09,Jambi,Jambi,"-1.6101,103.6131",18.5,18.7,55,Sedang
+2026-12-09 22:00,2026-12-09,Jayapura,Papua,"-2.5337,140.7181",6.0,7.9,28,Baik
+2026-12-09 22:00,2026-12-09,Kupang,Nusa Tenggara Timur,"-10.1772,123.607",22.2,23.8,60,Sedang
+2026-12-09 22:00,2026-12-09,Makassar,Sulawesi Selatan,"-5.1477,119.4327",36.1,36.8,104,Tidak sehat bagi kelompok sensitif
+2026-12-09 22:00,2026-12-09,Manado,Sulawesi Utara,"1.4748,124.8421",3.6,4.3,22,Baik
+2026-12-09 22:00,2026-12-09,Mataram,Nusa Tenggara Barat,"-8.5833,116.1167",14.4,16.2,60,Sedang
+2026-12-09 22:00,2026-12-09,Medan,Sumatera Utara,"3.5952,98.6722",92.2,94.1,92,Sedang
+2026-12-09 22:00,2026-12-09,Padang,Sumatera Barat,"-0.9471,100.4172",24.3,24.8,71,Sedang
+2026-12-09 22:00,2026-12-09,Palangka Raya,Kalimantan Tengah,"-2.2161,113.9135",5.5,5.5,50,Baik
+2026-12-09 22:00,2026-12-09,Palembang,Sumatera Selatan,"-2.9761,104.7754",17.4,17.6,66,Sedang
+2026-12-09 22:00,2026-12-09,Pekanbaru,Riau,"0.5071,101.4478",26.9,27.0,57,Sedang
+2026-12-09 22:00,2026-12-09,Pontianak,Kalimantan Barat,"-0.0263,109.3425",20.3,20.4,61,Sedang
+2026-12-09 22:00,2026-12-09,Semarang,Jawa Tengah,"-6.9667,110.4167",33.6,34.0,173,Tidak sehat
+2026-12-09 22:00,2026-12-09,Surabaya,Jawa Timur,"-7.2575,112.7521",77.5,77.5,141,Tidak sehat bagi kelompok sensitif
+2026-12-09 22:00,2026-12-09,Yogyakarta,DI Yogyakarta,"-7.7956,110.3695",108.0,108.3,153,Tidak sehat

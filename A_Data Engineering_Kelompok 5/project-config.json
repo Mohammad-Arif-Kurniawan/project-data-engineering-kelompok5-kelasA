@@ -1,0 +1,15 @@
+{
+  "metadataBaseFolder" : "${PROJECT_HOME}/metadata",
+  "unitTestsBasePath" : "${PROJECT_HOME}",
+  "dataSetsCsvFolder" : "${PROJECT_HOME}/datasets",
+  "enforcingExecutionInHome" : true,
+  "config" : {
+    "variables" : [
+      {
+        "name" : "CSV_INPUT_PATH",
+        "value" : "${PROJECT_HOME}/staging/aq_hourly.csv",
+        "description" : "Path file CSV hasil ekstraksi API Open-Meteo"
+      }
+    ]
+  }
+}

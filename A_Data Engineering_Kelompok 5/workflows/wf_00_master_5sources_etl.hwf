@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name_sync_with_filename>N</name_sync_with_filename>
+  <created_user>-</created_user>
+  <modified_user>-</modified_user>
+  <created_date>2026/11/26 09:59:54.098</created_date>
+  <modified_date>2026/11/26 15:14:37.500</modified_date>
+  <created_hop_version/>
+  <modified_hop_version>2.20.0</modified_hop_version>
+  <parameters/>
+  <actions>
+    <action>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <intervalSeconds>0</intervalSeconds>
+      <intervalMinutes>60</intervalMinutes>
+      <DayOfMonth>1</DayOfMonth>
+      <weekDay>1</weekDay>
+      <minutes>0</minutes>
+      <hour>12</hour>
+      <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+      <name>START</name>
+      <description/>
+      <type>SPECIAL</type>
+      <attributes/>
+      <xloc>48</xloc>
+      <yloc>160</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>python</filename>
+      <work_directory/>
+      <arguments>
+        <argument>
+          <value>${PROJECT_HOME}/scripts/collect_air_quality.py</value>
+          <hidden>N</hidden>
+        </argument>
+      </arguments>
+      <arg_from_previous>N</arg_from_previous>
+      <set_logfile>N</set_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <exec_per_row>N</exec_per_row>
+      <set_append_logfile>N</set_append_logfile>
+      <insertScript>Y</insertScript>
+      <script>python "${PROJECT_HOME}/scripts/collect_air_quality.py"</script>
+      <name>1A. Extract Air Quality (Python)</name>
+      <type>SHELL</type>
+      <attributes/>
+      <xloc>260</xloc>
+      <yloc>80</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>python</filename>
+      <work_directory/>
+      <arguments>
+        <argument>
+          <value>${PROJECT_HOME}/scripts/collect_all_5sources.py</value>
+          <hidden>N</hidden>
+        </argument>
+      </arguments>
+      <arg_from_previous>N</arg_from_previous>
+      <set_logfile>N</set_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <exec_per_row>N</exec_per_row>
+      <set_append_logfile>N</set_append_logfile>
+      <insertScript>Y</insertScript>
+      <script>python "${PROJECT_HOME}/scripts/collect_all_5sources.py"</script>
+      <name>1B. Extract 4 Other Sources (Python)</name>
+      <type>SHELL</type>
+      <attributes/>
+      <xloc>260</xloc>
+      <yloc>200</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/air_quality_etl_pipeline.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>N</wait_until_finished>
+      <wait_timeout/>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>2A. Pipeline Air Quality</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>480</xloc>
+      <yloc>140</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/pl_02_weather_etl.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>N</wait_until_finished>
+      <wait_timeout/>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>2B. Pipeline Weather</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>700</xloc>
+      <yloc>140</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/pl_03_demografi_bps_etl.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>N</wait_until_finished>
+      <wait_timeout/>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>2C. Pipeline Demografi BPS</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>700</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/pl_04_kendaraan_bps_etl.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>N</wait_until_finished>
+      <wait_timeout/>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>2D. Pipeline Kendaraan BPS</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>480</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/pl_05_nasa_firms_hotspot_etl.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>N</wait_until_finished>
+      <wait_timeout/>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>2E. Pipeline Hotspot NASA</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>260</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <sql>INSERT INTO mart_air_quality_multifactor (
+    tanggal,
+    kota,
+    provinsi,
+    avg_pm2_5,
+    avg_pm10,
+    avg_us_aqi,
+    avg_temp_c,
+    total_curah_hujan_mm,
+    avg_kecepatan_angin,
+    jumlah_penduduk,
+    kepadatan_per_km2,
+    total_kendaraan,
+    jumlah_hotspot
+)
+SELECT 
+    DATE(aq.waktu) AS tanggal,
+    aq.kota,
+    COALESCE(MAX(d.provinsi), MAX(aq.provinsi)) AS provinsi,
+    ROUND(AVG(aq.pm2_5), 2) AS avg_pm2_5,
+    ROUND(AVG(aq.pm10), 2) AS avg_pm10,
+    ROUND(AVG(aq.us_aqi)) AS avg_us_aqi,
+    ROUND(AVG(w.temperature_2m), 2) AS avg_temp_c,
+    ROUND(COALESCE(SUM(w.precipitation), 0), 2) AS total_curah_hujan_mm,
+    ROUND(AVG(w.wind_speed_10m), 2) AS avg_kecepatan_angin,
+    MAX(d.jumlah_penduduk) AS jumlah_penduduk,
+    MAX(d.kepadatan_per_km2) AS kepadatan_per_km2,
+    MAX(k.total_kendaraan) AS total_kendaraan,
+    COALESCE(MAX(h.jumlah_hotspot), 0) AS jumlah_hotspot
+FROM air_quality_hourly_hop aq
+LEFT JOIN fact_weather_hourly w
+    ON aq.kota = w.kota 
+    AND TIMESTAMP(aq.waktu) = TIMESTAMP(w.waktu)
+LEFT JOIN (
+    SELECT kota, MAX(provinsi) AS provinsi, MAX(jumlah_penduduk) AS jumlah_penduduk, MAX(kepadatan_per_km2) AS kepadatan_per_km2
+    FROM dim_demografi_kota
+    GROUP BY kota
+) d ON aq.kota = d.kota
+LEFT JOIN (
+    SELECT kota, MAX(total_kendaraan) AS total_kendaraan
+    FROM dim_kendaraan_kota
+    GROUP BY kota
+) k ON aq.kota = k.kota
+LEFT JOIN fact_hotspot_daily h
+    ON aq.kota = h.kota 
+    AND DATE(aq.waktu) = h.tanggal
+GROUP BY DATE(aq.waktu), aq.kota
+ON DUPLICATE KEY UPDATE
+    provinsi = VALUES(provinsi),
+    avg_pm2_5 = VALUES(avg_pm2_5),
+    avg_pm10 = VALUES(avg_pm10),
+    avg_us_aqi = VALUES(avg_us_aqi),
+    avg_temp_c = VALUES(avg_temp_c),
+    total_curah_hujan_mm = VALUES(total_curah_hujan_mm),
+    avg_kecepatan_angin = VALUES(avg_kecepatan_angin),
+    jumlah_penduduk = VALUES(jumlah_penduduk),
+    kepadatan_per_km2 = VALUES(kepadatan_per_km2),
+    total_kendaraan = VALUES(total_kendaraan),
+    jumlah_hotspot = VALUES(jumlah_hotspot);</sql>
+      <connection>Mysql_AirQuality_dw</connection>
+      <useVariableSubstitution>N</useVariableSubstitution>
+      <sqlfromfile>N</sqlfromfile>
+      <sqlfilename>${PROJECT_HOME}/sql/refresh_mart_5sources.sql</sqlfilename>
+      <sqlfilename_encoding/>
+      <sendOneStatement>Y</sendOneStatement>
+      <name>3. Refresh Multi-Factor Data Mart SQL</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <xloc>260</xloc>
+      <yloc>480</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Success</name>
+      <description/>
+      <type>SUCCESS</type>
+      <attributes/>
+      <xloc>480</xloc>
+      <yloc>480</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>START</from>
+      <to>1A. Extract Air Quality (Python)</to>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>1A. Extract Air Quality (Python)</from>
+      <to>1B. Extract 4 Other Sources (Python)</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>1B. Extract 4 Other Sources (Python)</from>
+      <to>2A. Pipeline Air Quality</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>2A. Pipeline Air Quality</from>
+      <to>2B. Pipeline Weather</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>2B. Pipeline Weather</from>
+      <to>2C. Pipeline Demografi BPS</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>2C. Pipeline Demografi BPS</from>
+      <to>2D. Pipeline Kendaraan BPS</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>2D. Pipeline Kendaraan BPS</from>
+      <to>2E. Pipeline Hotspot NASA</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>2E. Pipeline Hotspot NASA</from>
+      <to>3. Refresh Multi-Factor Data Mart SQL</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>3. Refresh Multi-Factor Data Mart SQL</from>
+      <to>Success</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+  </hops>
+  <notepads/>
+  <attributes/>
+</workflow>
